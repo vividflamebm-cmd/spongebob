@@ -2,10 +2,10 @@ enum ChannelStatus { locked, settling, queued }
 
 extension ChannelStatusLabel on ChannelStatus {
   String get label => switch (this) {
-        ChannelStatus.locked => 'locked',
-        ChannelStatus.settling => 'settling',
-        ChannelStatus.queued => 'queued',
-      };
+    ChannelStatus.locked => 'locked',
+    ChannelStatus.settling => 'settling',
+    ChannelStatus.queued => 'queued',
+  };
 }
 
 /// One probe channel streaming during a live read.

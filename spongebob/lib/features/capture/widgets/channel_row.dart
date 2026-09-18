@@ -13,16 +13,16 @@ class ChannelRow extends StatelessWidget {
   final SensorChannel channel;
 
   Color get _accent => switch (channel.status) {
-        ChannelStatus.locked => AppColors.mint,
-        ChannelStatus.settling => AppColors.sky,
-        ChannelStatus.queued => AppColors.darkMuted,
-      };
+    ChannelStatus.locked => AppColors.mint,
+    ChannelStatus.settling => AppColors.sky,
+    ChannelStatus.queued => AppColors.darkMuted,
+  };
 
   IconData get _icon => switch (channel.status) {
-        ChannelStatus.locked => Icons.check_rounded,
-        ChannelStatus.settling => Icons.sync_rounded,
-        ChannelStatus.queued => Icons.lock_outline_rounded,
-      };
+    ChannelStatus.locked => Icons.check_rounded,
+    ChannelStatus.settling => Icons.sync_rounded,
+    ChannelStatus.queued => Icons.lock_outline_rounded,
+  };
 
   @override
   Widget build(BuildContext context) {

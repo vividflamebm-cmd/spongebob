@@ -79,10 +79,7 @@ class StatTile extends StatelessWidget {
         ],
         if (sub != null) ...[
           const SizedBox(height: 4),
-          Text(
-            sub!,
-            style: AppText.sub.copyWith(color: subColor),
-          ),
+          Text(sub!, style: AppText.sub.copyWith(color: subColor)),
         ],
       ],
     );
@@ -118,11 +115,7 @@ class StatTileRow extends StatelessWidget {
           children: [
             for (var i = 0; i < tiles.length; i++) ...[
               if (i > 0)
-                Container(
-                  width: 1,
-                  height: 34,
-                  color: AppColors.hairline,
-                ),
+                Container(width: 1, height: 34, color: AppColors.hairline),
               Expanded(child: tiles[i]),
             ],
           ],

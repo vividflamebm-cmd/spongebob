@@ -66,10 +66,7 @@ class ProductRow extends StatelessWidget {
                   '${product.match}',
                   style: AppText.number.copyWith(fontSize: 23),
                 ),
-                Text(
-                  'MATCH',
-                  style: AppText.label.copyWith(fontSize: 8.5),
-                ),
+                Text('MATCH', style: AppText.label.copyWith(fontSize: 8.5)),
               ],
             ),
           ],
@@ -118,9 +115,9 @@ class ProductRow extends StatelessWidget {
   }
 
   static IconData _iconFor(ProductCategory category) => switch (category) {
-        ProductCategory.hair => Icons.water_drop_outlined,
-        ProductCategory.skin => Icons.spa_outlined,
-        ProductCategory.body => Icons.soap_outlined,
-        ProductCategory.shave => Icons.content_cut_rounded,
-      };
+    ProductCategory.hair => Icons.water_drop_outlined,
+    ProductCategory.skin => Icons.spa_outlined,
+    ProductCategory.body => Icons.soap_outlined,
+    ProductCategory.shave => Icons.content_cut_rounded,
+  };
 }

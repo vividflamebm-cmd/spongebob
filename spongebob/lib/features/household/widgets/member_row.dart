@@ -19,10 +19,7 @@ class MemberRow extends StatelessWidget {
       title: member.name,
       subtitle: member.note,
       onTap: onTap,
-      leading: InitialsAvatar(
-        member.initials,
-        highlighted: member.isOwner,
-      ),
+      leading: InitialsAvatar(member.initials, highlighted: member.isOwner),
       padding: const EdgeInsets.symmetric(
         horizontal: AppDimens.md,
         vertical: AppDimens.ms + 2,

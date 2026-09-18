@@ -77,9 +77,7 @@ class SegmentedBar extends StatelessWidget {
                 child: Container(
                   height: height,
                   decoration: BoxDecoration(
-                    color: active
-                        ? (color ?? _sampleGradient(t))
-                        : trackColor,
+                    color: active ? (color ?? _sampleGradient(t)) : trackColor,
                     borderRadius: BorderRadius.circular(height),
                   ),
                 ),

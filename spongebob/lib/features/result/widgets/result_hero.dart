@@ -83,16 +83,16 @@ class _DeltaBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
       decoration: BoxDecoration(
-        color: improved
-            ? const Color(0xFF2E9C74)
-            : const Color(0xFFD2544C),
+        color: improved ? const Color(0xFF2E9C74) : const Color(0xFFD2544C),
         borderRadius: BorderRadius.circular(AppDimens.radiusPill),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            improved ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded,
+            improved
+                ? Icons.arrow_upward_rounded
+                : Icons.arrow_downward_rounded,
             size: 13,
             color: Colors.white,
           ),

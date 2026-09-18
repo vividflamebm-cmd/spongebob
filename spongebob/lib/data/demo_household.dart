@@ -25,12 +25,7 @@ abstract final class DemoHousehold {
     batteryPercent: 82,
   );
 
-  static const savedTaps = [
-    'Kitchen cold',
-    'Bathroom',
-    'Shower',
-    'Garden',
-  ];
+  static const savedTaps = ['Kitchen cold', 'Bathroom', 'Shower', 'Garden'];
 
   static const members = [
     HouseholdMember(

@@ -20,7 +20,8 @@ class MeterCard extends StatelessWidget {
       child: Column(
         children: [
           for (var i = 0; i < entries.length; i++) ...[
-            if (i > 0) const Divider(indent: AppDimens.md, endIndent: AppDimens.md),
+            if (i > 0)
+              const Divider(indent: AppDimens.md, endIndent: AppDimens.md),
             _MeterRow(entry: entries[i]),
           ],
         ],
@@ -65,7 +66,10 @@ class _MeterRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
                 children: [
-                  Text(entry.value, style: AppText.metric.copyWith(fontSize: 18)),
+                  Text(
+                    entry.value,
+                    style: AppText.metric.copyWith(fontSize: 18),
+                  ),
                   const SizedBox(width: 3),
                   Text(entry.unit, style: AppText.unit.copyWith(fontSize: 10)),
                 ],

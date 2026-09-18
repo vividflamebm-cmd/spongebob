@@ -44,10 +44,16 @@ class CartridgeCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(cartridge.name, style: AppText.title.copyWith(fontSize: 17)),
+                Text(
+                  cartridge.name,
+                  style: AppText.title.copyWith(fontSize: 17),
+                ),
                 const SizedBox(height: AppDimens.ms),
                 _Row(label: 'Filtered', value: '${cartridge.filteredLitres} L'),
-                _Row(label: 'Remaining', value: '${cartridge.remainingLitres} L'),
+                _Row(
+                  label: 'Remaining',
+                  value: '${cartridge.remainingLitres} L',
+                ),
                 _Row(label: 'Replace by', value: cartridge.replaceBy),
                 const SizedBox(height: AppDimens.ms),
                 GestureDetector(

@@ -23,7 +23,12 @@ class _TrendsScreenState extends State<TrendsScreen> {
   int _range = 0;
 
   static const _labels = ['Week', 'Month', 'Year', 'Compare'];
-  static const _icons = <IconData?>[null, null, null, Icons.compare_arrows_rounded];
+  static const _icons = <IconData?>[
+    null,
+    null,
+    null,
+    Icons.compare_arrows_rounded,
+  ];
 
   @override
   Widget build(BuildContext context) {

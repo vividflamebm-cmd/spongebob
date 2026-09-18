@@ -4,18 +4,18 @@ enum HardnessBand { soft, moderate, hard, veryHard }
 
 extension HardnessBandLabel on HardnessBand {
   String get label => switch (this) {
-        HardnessBand.soft => 'Soft',
-        HardnessBand.moderate => 'Moderately hard',
-        HardnessBand.hard => 'Hard',
-        HardnessBand.veryHard => 'Very hard',
-      };
+    HardnessBand.soft => 'Soft',
+    HardnessBand.moderate => 'Moderately hard',
+    HardnessBand.hard => 'Hard',
+    HardnessBand.veryHard => 'Very hard',
+  };
 
   String get shortLabel => switch (this) {
-        HardnessBand.soft => 'Soft',
-        HardnessBand.moderate => 'Mod',
-        HardnessBand.hard => 'Hard',
-        HardnessBand.veryHard => 'Very hard',
-      };
+    HardnessBand.soft => 'Soft',
+    HardnessBand.moderate => 'Mod',
+    HardnessBand.hard => 'Hard',
+    HardnessBand.veryHard => 'Very hard',
+  };
 }
 
 /// One complete measurement taken at a tap.

@@ -23,24 +23,24 @@ class PillBadge extends StatelessWidget {
   final bool uppercase;
 
   Color get _background => switch (tone) {
-        PillTone.neutral => AppColors.surfaceAlt,
-        PillTone.teal => AppColors.tealWash,
-        PillTone.amber => AppColors.amberWash,
-        PillTone.danger => AppColors.dangerWash,
-        PillTone.success => AppColors.successWash,
-        PillTone.light => Colors.white,
-        PillTone.dark => AppColors.ink,
-      };
+    PillTone.neutral => AppColors.surfaceAlt,
+    PillTone.teal => AppColors.tealWash,
+    PillTone.amber => AppColors.amberWash,
+    PillTone.danger => AppColors.dangerWash,
+    PillTone.success => AppColors.successWash,
+    PillTone.light => Colors.white,
+    PillTone.dark => AppColors.ink,
+  };
 
   Color get _foreground => switch (tone) {
-        PillTone.neutral => AppColors.inkSoft,
-        PillTone.teal => AppColors.tealDeep,
-        PillTone.amber => AppColors.amber,
-        PillTone.danger => AppColors.danger,
-        PillTone.success => AppColors.success,
-        PillTone.light => AppColors.ink,
-        PillTone.dark => Colors.white,
-      };
+    PillTone.neutral => AppColors.inkSoft,
+    PillTone.teal => AppColors.tealDeep,
+    PillTone.amber => AppColors.amber,
+    PillTone.danger => AppColors.danger,
+    PillTone.success => AppColors.success,
+    PillTone.light => AppColors.ink,
+    PillTone.dark => Colors.white,
+  };
 
   @override
   Widget build(BuildContext context) {

@@ -49,8 +49,7 @@ class LiveReadState {
 
   bool get isComplete => elapsed >= totalSeconds;
 
-  double get windowProgress =>
-      windowSeconds / DemoReadings.sampleWindowSeconds;
+  double get windowProgress => windowSeconds / DemoReadings.sampleWindowSeconds;
 
   String get timerLabel {
     final minutes = (elapsed ~/ 60).toString().padLeft(2, '0');
@@ -97,8 +96,8 @@ class LiveReadState {
         status: tdsLocked
             ? ChannelStatus.locked
             : tdsStarted
-                ? ChannelStatus.settling
-                : ChannelStatus.queued,
+            ? ChannelStatus.settling
+            : ChannelStatus.queued,
         value: tdsStarted ? '$tdsValue' : null,
         progress: tdsStarted ? tdsProgress : 0,
       ),

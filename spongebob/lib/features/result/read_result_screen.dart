@@ -34,8 +34,7 @@ class ReadResultScreen extends StatelessWidget {
                   icon: Icons.close_rounded,
                   onTap: () => Navigator.of(context).maybePop(),
                 ),
-                caption:
-                    '${reading.readLabel} · ${reading.durationSeconds} s',
+                caption: '${reading.readLabel} · ${reading.durationSeconds} s',
                 trailing: CircleIconButton(
                   icon: Icons.ios_share_rounded,
                   onTap: () => AppRoutes.showSoon(context, 'Sharing'),

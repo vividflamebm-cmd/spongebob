@@ -9,32 +9,32 @@ enum HeroScene { shower, faucet, bottles, shelf, probe }
 
 extension HeroSceneStyle on HeroScene {
   LinearGradient get gradient => switch (this) {
-        HeroScene.shower => const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF32433F), Color(0xFF1C2926)],
-          ),
-        HeroScene.faucet => const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF3B4A48), Color(0xFF1B2523)],
-          ),
-        HeroScene.bottles => const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF48524F), Color(0xFF222B2C)],
-          ),
-        HeroScene.shelf => const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF6E736B), Color(0xFF39413F)],
-          ),
-        HeroScene.probe => const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFFA9B2B4), Color(0xFF6F7A7D)],
-          ),
-      };
+    HeroScene.shower => const LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [Color(0xFF32433F), Color(0xFF1C2926)],
+    ),
+    HeroScene.faucet => const LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0xFF3B4A48), Color(0xFF1B2523)],
+    ),
+    HeroScene.bottles => const LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [Color(0xFF48524F), Color(0xFF222B2C)],
+    ),
+    HeroScene.shelf => const LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [Color(0xFF6E736B), Color(0xFF39413F)],
+    ),
+    HeroScene.probe => const LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [Color(0xFFA9B2B4), Color(0xFF6F7A7D)],
+    ),
+  };
 }
 
 class HeroScenePainter extends CustomPainter {
@@ -83,19 +83,30 @@ class HeroScenePainter extends CustomPainter {
     _tiles(canvas, size, columns: 4, rows: 3);
 
     final cx = size.width * 0.5;
-    final metal = Paint()..color = const Color(0xFF14191A).withValues(alpha: 0.85);
+    final metal = Paint()
+      ..color = const Color(0xFF14191A).withValues(alpha: 0.85);
 
     // Spout dropping in from the top of the frame.
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromLTWH(cx - size.width * 0.16, -4, size.width * 0.11, size.height * 0.2),
+        Rect.fromLTWH(
+          cx - size.width * 0.16,
+          -4,
+          size.width * 0.11,
+          size.height * 0.2,
+        ),
         const Radius.circular(4),
       ),
       metal,
     );
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromLTWH(cx - size.width * 0.16, size.height * 0.14, size.width * 0.22, size.height * 0.07),
+        Rect.fromLTWH(
+          cx - size.width * 0.16,
+          size.height * 0.14,
+          size.width * 0.22,
+          size.height * 0.07,
+        ),
         const Radius.circular(6),
       ),
       metal,
@@ -109,7 +120,10 @@ class HeroScenePainter extends CustomPainter {
       ..lineTo(cx + 9, size.height * 0.78)
       ..lineTo(cx - 9, size.height * 0.78)
       ..close();
-    canvas.drawPath(stream, Paint()..color = Colors.white.withValues(alpha: 0.24));
+    canvas.drawPath(
+      stream,
+      Paint()..color = Colors.white.withValues(alpha: 0.24),
+    );
     canvas.drawPath(
       stream,
       Paint()
@@ -127,7 +141,10 @@ class HeroScenePainter extends CustomPainter {
       bottomLeft: const Radius.circular(10),
       bottomRight: const Radius.circular(10),
     );
-    canvas.drawRRect(glass, Paint()..color = Colors.white.withValues(alpha: 0.13));
+    canvas.drawRRect(
+      glass,
+      Paint()..color = Colors.white.withValues(alpha: 0.13),
+    );
     canvas.drawRRect(
       glass,
       Paint()
@@ -145,7 +162,8 @@ class HeroScenePainter extends CustomPainter {
     for (var i = 0; i < 3; i++) {
       final x = size.width * (0.14 + i * 0.12);
       final height = size.height * (0.4 + (i == 1 ? 0.06 : 0));
-      final body = Paint()..color = const Color(0xFF10181A).withValues(alpha: 0.55 + i * 0.08);
+      final body = Paint()
+        ..color = const Color(0xFF10181A).withValues(alpha: 0.55 + i * 0.08);
       canvas.drawRRect(
         RRect.fromRectAndRadius(
           Rect.fromLTWH(x, baseY - height, width, height),
@@ -156,12 +174,22 @@ class HeroScenePainter extends CustomPainter {
       // Pump neck and arm.
       final neckX = x + width * 0.42;
       canvas.drawRect(
-        Rect.fromLTWH(neckX, baseY - height - size.height * 0.1, width * 0.18, size.height * 0.1),
+        Rect.fromLTWH(
+          neckX,
+          baseY - height - size.height * 0.1,
+          width * 0.18,
+          size.height * 0.1,
+        ),
         body,
       );
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-          Rect.fromLTWH(neckX - width * 0.34, baseY - height - size.height * 0.12, width * 0.6, size.height * 0.035),
+          Rect.fromLTWH(
+            neckX - width * 0.34,
+            baseY - height - size.height * 0.12,
+            width * 0.6,
+            size.height * 0.035,
+          ),
           const Radius.circular(4),
         ),
         body,
@@ -171,7 +199,12 @@ class HeroScenePainter extends CustomPainter {
     // Folded towel on the right.
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromLTWH(size.width * 0.6, baseY - size.height * 0.1, size.width * 0.28, size.height * 0.1),
+        Rect.fromLTWH(
+          size.width * 0.6,
+          baseY - size.height * 0.1,
+          size.width * 0.28,
+          size.height * 0.1,
+        ),
         const Radius.circular(8),
       ),
       Paint()..color = Colors.white.withValues(alpha: 0.08),
@@ -180,18 +213,29 @@ class HeroScenePainter extends CustomPainter {
 
   void _shelf(Canvas canvas, Size size) {
     _lightSweep(canvas, size);
-    final dark = Paint()..color = const Color(0xFF232B2A).withValues(alpha: 0.6);
+    final dark = Paint()
+      ..color = const Color(0xFF232B2A).withValues(alpha: 0.6);
 
     // Tall bottle, left.
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromLTWH(size.width * 0.08, size.height * 0.18, size.width * 0.12, size.height * 0.72),
+        Rect.fromLTWH(
+          size.width * 0.08,
+          size.height * 0.18,
+          size.width * 0.12,
+          size.height * 0.72,
+        ),
         const Radius.circular(9),
       ),
       dark,
     );
     canvas.drawRect(
-      Rect.fromLTWH(size.width * 0.115, size.height * 0.06, size.width * 0.05, size.height * 0.14),
+      Rect.fromLTWH(
+        size.width * 0.115,
+        size.height * 0.06,
+        size.width * 0.05,
+        size.height * 0.14,
+      ),
       dark,
     );
 
@@ -199,13 +243,23 @@ class HeroScenePainter extends CustomPainter {
     final dropperX = size.width * 0.58;
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromLTWH(dropperX, size.height * 0.42, size.width * 0.1, size.height * 0.38),
+        Rect.fromLTWH(
+          dropperX,
+          size.height * 0.42,
+          size.width * 0.1,
+          size.height * 0.38,
+        ),
         const Radius.circular(7),
       ),
       Paint()..color = Colors.white.withValues(alpha: 0.2),
     );
     canvas.drawRect(
-      Rect.fromLTWH(dropperX + size.width * 0.036, size.height * 0.18, size.width * 0.028, size.height * 0.26),
+      Rect.fromLTWH(
+        dropperX + size.width * 0.036,
+        size.height * 0.18,
+        size.width * 0.028,
+        size.height * 0.26,
+      ),
       Paint()..color = Colors.white.withValues(alpha: 0.28),
     );
     canvas.drawCircle(
@@ -239,12 +293,18 @@ class HeroScenePainter extends CustomPainter {
       line,
     );
 
-    final shadow = Paint()..color = const Color(0xFF3F4A4D).withValues(alpha: 0.35);
+    final shadow = Paint()
+      ..color = const Color(0xFF3F4A4D).withValues(alpha: 0.35);
 
     // Faucet silhouette on the left.
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromLTWH(size.width * 0.1, size.height * 0.3, size.width * 0.05, size.height * 0.34),
+        Rect.fromLTWH(
+          size.width * 0.1,
+          size.height * 0.3,
+          size.width * 0.05,
+          size.height * 0.34,
+        ),
         const Radius.circular(4),
       ),
       shadow,
@@ -270,7 +330,10 @@ class HeroScenePainter extends CustomPainter {
       bottomLeft: const Radius.circular(9),
       bottomRight: const Radius.circular(9),
     );
-    canvas.drawRRect(glass, Paint()..color = Colors.white.withValues(alpha: 0.28));
+    canvas.drawRRect(
+      glass,
+      Paint()..color = Colors.white.withValues(alpha: 0.28),
+    );
 
     // The S1 probe dipped into the glass.
     canvas.save();
@@ -284,7 +347,12 @@ class HeroScenePainter extends CustomPainter {
       Paint()..color = Colors.white.withValues(alpha: 0.95),
     );
     canvas.drawRect(
-      Rect.fromLTWH(size.width * 0.026, size.height * 0.44, size.width * 0.012, size.height * 0.22),
+      Rect.fromLTWH(
+        size.width * 0.026,
+        size.height * 0.44,
+        size.width * 0.012,
+        size.height * 0.22,
+      ),
       Paint()..color = const Color(0xFF3A4548).withValues(alpha: 0.8),
     );
     canvas.restore();
@@ -292,7 +360,12 @@ class HeroScenePainter extends CustomPainter {
 
   // --- helpers ------------------------------------------------------------
 
-  void _tiles(Canvas canvas, Size size, {required int columns, required int rows}) {
+  void _tiles(
+    Canvas canvas,
+    Size size, {
+    required int columns,
+    required int rows,
+  }) {
     final grout = Paint()
       ..color = Colors.white.withValues(alpha: 0.05)
       ..strokeWidth = 1;
@@ -336,7 +409,8 @@ class HeroScenePainter extends CustomPainter {
       ),
       pot,
     );
-    final leaf = Paint()..color = const Color(0xFF8FBFA4).withValues(alpha: 0.5);
+    final leaf = Paint()
+      ..color = const Color(0xFF8FBFA4).withValues(alpha: 0.5);
     for (var i = -1; i <= 1; i++) {
       canvas.save();
       canvas.translate(center.dx, center.dy - size.height * 0.02);

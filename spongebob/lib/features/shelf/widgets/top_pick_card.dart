@@ -72,9 +72,7 @@ class TopPickCard extends StatelessWidget {
             Wrap(
               spacing: AppDimens.sm,
               runSpacing: AppDimens.sm,
-              children: [
-                for (final tag in product.tags) MatchTag(tag),
-              ],
+              children: [for (final tag in product.tags) MatchTag(tag)],
             ),
           ],
           const Padding(

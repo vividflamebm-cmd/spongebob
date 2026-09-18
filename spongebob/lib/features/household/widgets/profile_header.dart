@@ -24,19 +24,13 @@ class ProfileHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                profile.name,
-                style: AppText.display.copyWith(fontSize: 26),
-              ),
+              Text(profile.name, style: AppText.display.copyWith(fontSize: 26)),
               const SizedBox(height: 2),
               Text(profile.subtitle, style: AppText.sub),
             ],
           ),
         ),
-        CircleIconButton(
-          icon: Icons.settings_outlined,
-          onTap: onSettings,
-        ),
+        CircleIconButton(icon: Icons.settings_outlined, onTap: onSettings),
       ],
     );
   }

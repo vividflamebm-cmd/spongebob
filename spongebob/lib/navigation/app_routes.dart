@@ -32,9 +32,8 @@ abstract final class AppRoutes {
   }
 
   static Future<void> openPairSensor(BuildContext context) {
-    return Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const PairSensorScreen()),
-    );
+    return Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const PairSensorScreen()));
   }
 
   /// Placeholder for the many secondary destinations the concept hints at.

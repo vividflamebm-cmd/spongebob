@@ -32,10 +32,7 @@ class ScreenHeader extends StatelessWidget {
           ),
         ),
         if (trailing != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: trailing,
-          ),
+          Padding(padding: const EdgeInsets.only(top: 6), child: trailing),
       ],
     );
   }

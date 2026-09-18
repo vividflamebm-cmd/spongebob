@@ -155,7 +155,10 @@ class _LiveReadScreenState extends State<LiveReadScreen> {
                       const SizedBox(height: AppDimens.xs),
                       for (var i = 0; i < state.channels.length; i++) ...[
                         if (i > 0)
-                          const Divider(color: AppColors.darkHairline, height: 1),
+                          const Divider(
+                            color: AppColors.darkHairline,
+                            height: 1,
+                          ),
                         ChannelRow(channel: state.channels[i]),
                       ],
                       const SizedBox(height: AppDimens.md),
@@ -163,10 +166,7 @@ class _LiveReadScreenState extends State<LiveReadScreen> {
                   ),
                 ),
               ),
-              _HoldStillPill(
-                secondsLeft: state.secondsLeft,
-                onTap: _finish,
-              ),
+              _HoldStillPill(secondsLeft: state.secondsLeft, onTap: _finish),
               const SizedBox(height: AppDimens.md),
             ],
           ),

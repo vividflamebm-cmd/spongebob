@@ -27,14 +27,15 @@ class _ShelfScreenState extends State<ShelfScreen> {
   static const _categories = ProductCategory.values;
 
   List<String> get _labels => [
-        'All ${DemoProducts.shelfSize}',
-        for (final category in _categories) category.label,
-      ];
+    'All ${DemoProducts.shelfSize}',
+    for (final category in _categories) category.label,
+  ];
 
   /// The top pick already has its own card above the list.
   List<Product> get _visible {
-    final rest =
-        DemoProducts.shelf.where((p) => p != DemoProducts.topPick).toList();
+    final rest = DemoProducts.shelf
+        .where((p) => p != DemoProducts.topPick)
+        .toList();
     if (_filter == 0) return rest;
     return rest.where((p) => p.category == _categories[_filter - 1]).toList();
   }
@@ -70,8 +71,7 @@ class _ShelfScreenState extends State<ShelfScreen> {
           Padding(
             padding: gutter,
             child: ShelfHero(
-              waterLabel:
-                  'Hard water · pH ${reading.ph.toStringAsFixed(1)}',
+              waterLabel: 'Hard water · pH ${reading.ph.toStringAsFixed(1)}',
               productCount: DemoProducts.shelfSize,
               swaps: DemoProducts.suggestedSwaps,
               samples: DemoProducts.samples,
@@ -82,8 +82,7 @@ class _ShelfScreenState extends State<ShelfScreen> {
           Padding(
             padding: gutter,
             child: SectionHeader(
-              label:
-                  'Top pick · ${DemoProducts.topPick.category.label}',
+              label: 'Top pick · ${DemoProducts.topPick.category.label}',
               actionLabel: 'Why',
               onAction: () => AppRoutes.showSoon(context, 'Match reasoning'),
             ),

@@ -34,9 +34,7 @@ class HeroCard extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              DecoratedBox(
-                decoration: BoxDecoration(gradient: scene.gradient),
-              ),
+              DecoratedBox(decoration: BoxDecoration(gradient: scene.gradient)),
               CustomPaint(painter: HeroScenePainter(scene)),
               DecoratedBox(
                 decoration: BoxDecoration(

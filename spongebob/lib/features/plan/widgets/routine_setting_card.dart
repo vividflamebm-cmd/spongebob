@@ -30,8 +30,9 @@ class RoutineSettingCard extends StatelessWidget {
             children: [
               IconTile(
                 icon: setting.icon,
-                background:
-                    _needsAction ? AppColors.amberWash : AppColors.tealWash,
+                background: _needsAction
+                    ? AppColors.amberWash
+                    : AppColors.tealWash,
                 foreground: _needsAction ? AppColors.amber : AppColors.tealDeep,
               ),
               const SizedBox(width: AppDimens.ms),

@@ -32,7 +32,9 @@ class ChoiceChipsRow extends StatelessWidget {
         separatorBuilder: (_, _) => const SizedBox(width: AppDimens.sm),
         itemBuilder: (context, index) {
           final selected = index == selectedIndex;
-          final icon = icons != null && index < icons!.length ? icons![index] : null;
+          final icon = icons != null && index < icons!.length
+              ? icons![index]
+              : null;
           return _Chip(
             label: labels[index],
             icon: icon,

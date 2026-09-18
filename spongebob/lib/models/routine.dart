@@ -4,11 +4,11 @@ enum RoutineArea { bath, kitchen, laundry, garden }
 
 extension RoutineAreaLabel on RoutineArea {
   String get label => switch (this) {
-        RoutineArea.bath => 'Bath',
-        RoutineArea.kitchen => 'Kitchen',
-        RoutineArea.laundry => 'Laundry',
-        RoutineArea.garden => 'Garden',
-      };
+    RoutineArea.bath => 'Bath',
+    RoutineArea.kitchen => 'Kitchen',
+    RoutineArea.laundry => 'Laundry',
+    RoutineArea.garden => 'Garden',
+  };
 }
 
 enum RoutineStatus { applied, needsAction }

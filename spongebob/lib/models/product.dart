@@ -2,11 +2,11 @@ enum ProductCategory { hair, skin, body, shave }
 
 extension ProductCategoryLabel on ProductCategory {
   String get label => switch (this) {
-        ProductCategory.hair => 'Hair',
-        ProductCategory.skin => 'Skin',
-        ProductCategory.body => 'Body',
-        ProductCategory.shave => 'Shave',
-      };
+    ProductCategory.hair => 'Hair',
+    ProductCategory.skin => 'Skin',
+    ProductCategory.body => 'Body',
+    ProductCategory.shave => 'Shave',
+  };
 }
 
 /// A shelf item scored against the current water reading.

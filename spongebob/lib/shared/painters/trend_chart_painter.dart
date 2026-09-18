@@ -19,8 +19,12 @@ class TrendChartPainter extends CustomPainter {
     final slot = size.width / points.length;
     final barWidth = slot * 0.46;
     final maxReads = points.map((p) => p.reads).reduce((a, b) => a > b ? a : b);
-    final maxHardness = points.map((p) => p.hardnessPpm).reduce((a, b) => a > b ? a : b);
-    final minHardness = points.map((p) => p.hardnessPpm).reduce((a, b) => a < b ? a : b);
+    final maxHardness = points
+        .map((p) => p.hardnessPpm)
+        .reduce((a, b) => a > b ? a : b);
+    final minHardness = points
+        .map((p) => p.hardnessPpm)
+        .reduce((a, b) => a < b ? a : b);
     final hardnessSpan = (maxHardness - minHardness).clamp(1, 1 << 20);
 
     final barTop = size.height * 0.22;
@@ -45,7 +49,10 @@ class TrendChartPainter extends CustomPainter {
             ).createShader(rect),
         );
       } else {
-        canvas.drawRRect(rrect, Paint()..color = AppColors.track.withValues(alpha: 0.75));
+        canvas.drawRRect(
+          rrect,
+          Paint()..color = AppColors.track.withValues(alpha: 0.75),
+        );
       }
     }
 
@@ -97,11 +104,7 @@ class TrendChartPainter extends CustomPainter {
     );
     for (final point in linePoints) {
       canvas.drawCircle(point, 3, Paint()..color = AppColors.amber);
-      canvas.drawCircle(
-        point,
-        1.6,
-        Paint()..color = AppColors.surface,
-      );
+      canvas.drawCircle(point, 1.6, Paint()..color = AppColors.surface);
     }
     canvas.restore();
   }

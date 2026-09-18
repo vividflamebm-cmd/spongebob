@@ -4,11 +4,7 @@ import 'package:spongebob/core/theme/app_colors.dart';
 
 /// Three-segment onboarding progress rule under the title.
 class StepProgress extends StatelessWidget {
-  const StepProgress({
-    super.key,
-    required this.total,
-    required this.current,
-  });
+  const StepProgress({super.key, required this.total, required this.current});
 
   final int total;
 

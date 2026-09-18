@@ -17,11 +17,7 @@ class SetupTimeline extends StatelessWidget {
     return Column(
       children: [
         for (var i = 0; i < steps.length; i++)
-          _TimelineRow(
-            step: steps[i],
-            index: i,
-            isLast: i == steps.length - 1,
-          ),
+          _TimelineRow(step: steps[i], index: i, isLast: i == steps.length - 1),
       ],
     );
   }
@@ -39,16 +35,16 @@ class _TimelineRow extends StatelessWidget {
   final bool isLast;
 
   Color get _markerColor => switch (step.state) {
-        SetupStepState.done => AppColors.tealWash,
-        SetupStepState.active => AppColors.blue,
-        SetupStepState.locked => AppColors.surfaceAlt,
-      };
+    SetupStepState.done => AppColors.tealWash,
+    SetupStepState.active => AppColors.blue,
+    SetupStepState.locked => AppColors.surfaceAlt,
+  };
 
   Color get _markerForeground => switch (step.state) {
-        SetupStepState.done => AppColors.tealDeep,
-        SetupStepState.active => Colors.white,
-        SetupStepState.locked => AppColors.faint,
-      };
+    SetupStepState.done => AppColors.tealDeep,
+    SetupStepState.active => Colors.white,
+    SetupStepState.locked => AppColors.faint,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -70,23 +66,23 @@ class _TimelineRow extends StatelessWidget {
                   ),
                   child: switch (step.state) {
                     SetupStepState.done => Icon(
-                        Icons.check_rounded,
-                        size: 14,
-                        color: _markerForeground,
-                      ),
+                      Icons.check_rounded,
+                      size: 14,
+                      color: _markerForeground,
+                    ),
                     SetupStepState.active => Text(
-                        '${index + 1}',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                          color: _markerForeground,
-                        ),
-                      ),
-                    SetupStepState.locked => Icon(
-                        Icons.lock_outline_rounded,
-                        size: 13,
+                      '${index + 1}',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
                         color: _markerForeground,
                       ),
+                    ),
+                    SetupStepState.locked => Icon(
+                      Icons.lock_outline_rounded,
+                      size: 13,
+                      color: _markerForeground,
+                    ),
                   },
                 ),
                 if (!isLast)

@@ -29,10 +29,7 @@ class HardnessChartCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'HARDNESS · ${points.length} DAYS',
-            style: AppText.label,
-          ),
+          Text('HARDNESS · ${points.length} DAYS', style: AppText.label),
           const SizedBox(height: AppDimens.sm),
           Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,

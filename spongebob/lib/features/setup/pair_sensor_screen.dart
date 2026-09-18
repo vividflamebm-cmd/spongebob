@@ -120,10 +120,7 @@ class _PairSensorScreenState extends State<PairSensorScreen> {
               ),
             ),
             Padding(
-              padding: gutter.copyWith(
-                top: AppDimens.sm,
-                bottom: AppDimens.md,
-              ),
+              padding: gutter.copyWith(top: AppDimens.sm, bottom: AppDimens.md),
               child: Row(
                 children: [
                   Expanded(

@@ -30,15 +30,13 @@ class _PlanScreenState extends State<PlanScreen> {
   static const _areas = RoutineArea.values;
 
   List<String> get _labels => [
-        'All ${DemoPlan.settings.length}',
-        for (final area in _areas) area.label,
-      ];
+    'All ${DemoPlan.settings.length}',
+    for (final area in _areas) area.label,
+  ];
 
   List<RoutineSetting> get _visible => _filter == 0
       ? DemoPlan.settings
-      : DemoPlan.settings
-          .where((s) => s.area == _areas[_filter - 1])
-          .toList();
+      : DemoPlan.settings.where((s) => s.area == _areas[_filter - 1]).toList();
 
   @override
   Widget build(BuildContext context) {

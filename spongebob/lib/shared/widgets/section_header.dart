@@ -21,9 +21,7 @@ class SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(
-          child: Text(label.toUpperCase(), style: AppText.label),
-        ),
+        Expanded(child: Text(label.toUpperCase(), style: AppText.label)),
         if (actionLabel != null)
           GestureDetector(
             behavior: HitTestBehavior.opaque,

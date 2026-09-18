@@ -27,10 +27,7 @@ class _SamplingWaveformState extends State<SamplingWaveform>
 
   static List<double> _seedAmplitudes(int count) {
     final rng = math.Random(42);
-    return List<double>.generate(
-      count,
-      (i) => 0.34 + rng.nextDouble() * 0.6,
-    );
+    return List<double>.generate(count, (i) => 0.34 + rng.nextDouble() * 0.6);
   }
 
   @override

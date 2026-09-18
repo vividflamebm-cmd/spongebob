@@ -15,14 +15,8 @@ void main() {
     });
 
     test('channels lock in order as the read runs', () {
-      expect(
-        LiveReadState.at(23).channels.last.status,
-        ChannelStatus.queued,
-      );
-      expect(
-        LiveReadState.at(35).channels[2].status,
-        ChannelStatus.locked,
-      );
+      expect(LiveReadState.at(23).channels.last.status, ChannelStatus.queued);
+      expect(LiveReadState.at(35).channels[2].status, ChannelStatus.locked);
       expect(LiveReadState.at(44).lockedCount, 4);
     });
 

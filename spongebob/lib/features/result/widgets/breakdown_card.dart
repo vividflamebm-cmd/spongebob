@@ -8,11 +8,7 @@ import 'package:spongebob/shared/widgets/section_header.dart';
 
 /// Every measured constituent with its healthy band.
 class BreakdownCard extends StatelessWidget {
-  const BreakdownCard({
-    super.key,
-    required this.analytes,
-    this.onShowRanges,
-  });
+  const BreakdownCard({super.key, required this.analytes, this.onShowRanges});
 
   final List<Analyte> analytes;
   final VoidCallback? onShowRanges;
