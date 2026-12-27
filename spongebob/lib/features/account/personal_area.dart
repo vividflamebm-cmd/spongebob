@@ -1,3 +1,4 @@
+import 'package:spongebob/features/sensor/sensor_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:spongebob/core/theme/app_colors.dart';
 import 'package:spongebob/core/theme/app_text.dart';
@@ -53,12 +54,18 @@ class _PersonalAreaState extends State<PersonalArea> {
     }
   }
 
-  void edit(EditorMode mode, Fields data) => showModalBottomSheet<void>(
-    context: context,
-    useSafeArea: true,
-    isScrollControlled: true,
-    builder: (_) => PersonalEditor(store: store, mode: mode, data: data),
-  );
+  void edit(EditorMode mode, Fields data, {Map<String, num>? sample}) =>
+      showModalBottomSheet<void>(
+        context: context,
+        useSafeArea: true,
+        isScrollControlled: true,
+        builder: (_) => PersonalEditor(
+          store: store,
+          mode: mode,
+          data: data,
+          sample: sample,
+        ),
+      );
   Widget get retry => TextButton(
     onPressed: () => setState(() {
       profile = store.profile;
@@ -275,6 +282,9 @@ class _PersonalAreaState extends State<PersonalArea> {
         icon: Icons.add,
         onPressed: () => edit(EditorMode.reading, data),
       ),
+      SensorButton(
+        onImport: (sample) => edit(EditorMode.reading, data, sample: sample),
+      ),
       if (r != null) ...[
         const SizedBox(height: 20),
         SectionHeader(
@@ -403,6 +413,9 @@ class _PersonalAreaState extends State<PersonalArea> {
         ),
       ),
       const SizedBox(height: 24),
+      SensorButton(
+        onImport: (sample) => edit(EditorMode.reading, data, sample: sample),
+      ),
       const SectionHeader(label: 'Preferences'),
       const SizedBox(height: 10),
       AppCard(

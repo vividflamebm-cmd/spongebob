@@ -1,3 +1,4 @@
+import 'package:spongebob/features/sensor/sensor_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:spongebob/core/theme/app_text.dart';
 import 'package:spongebob/data/demo_readings.dart';
@@ -48,7 +49,7 @@ class HomeScreen extends StatelessWidget {
             icon: Icons.document_scanner_outlined,
             onPressed: () => AppRoutes.openLiveRead(context),
           ),
-          const SizedBox(height: 18),
+          const SensorButton(),
           SectionHeader(
             label: 'Latest results',
             actionLabel: 'See all',

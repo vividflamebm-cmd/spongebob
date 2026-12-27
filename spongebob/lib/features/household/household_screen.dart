@@ -1,3 +1,4 @@
+import 'package:spongebob/features/sensor/sensor_screen.dart';
 import 'package:spongebob/features/account/account.dart';
 import 'package:flutter/material.dart';
 import 'package:spongebob/features/account/account_screen.dart';
@@ -74,6 +75,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
           if (account != null)
             widget.personal ?? const SizedBox.shrink()
           else ...[
+            const SensorButton(),
             const SectionHeader(label: 'Sample household'),
             const SizedBox(height: 14),
             StatTileRow(

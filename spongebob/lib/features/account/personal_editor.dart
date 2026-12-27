@@ -13,10 +13,12 @@ class PersonalEditor extends StatefulWidget {
     required this.store,
     required this.mode,
     required this.data,
+    this.sample,
   });
   final PersonalStore store;
   final EditorMode mode;
   final Fields data;
+  final Map<String, num>? sample;
   @override
   State<PersonalEditor> createState() => _PersonalEditorState();
 }
@@ -83,6 +85,7 @@ class _PersonalEditorState extends State<PersonalEditor> {
         ? int.tryParse(value.trim())
         : num.tryParse(value.trim().replaceAll(',', '.'));
     return TextFormField(
+      initialValue: widget.sample?[key]?.toString(),
       enabled: !saving,
       keyboardType: TextInputType.numberWithOptions(decimal: !optional),
       decoration: InputDecoration(labelText: label),

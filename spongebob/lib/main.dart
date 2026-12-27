@@ -10,19 +10,33 @@ import 'package:spongebob/firebase_options.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.dark);
-  Accounts? accounts;
-  try {
+  final app = await initializeTapline(() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-    accounts = FirebaseAccounts(
-      FirebaseAuth.instance,
-      FirebaseFirestore.instance,
-    );
+    return FirebaseAccounts(FirebaseAuth.instance, FirebaseFirestore.instance);
+  });
+  runApp(app);
+}
+
+Future<TaplineApp> initializeTapline(
+  Future<Accounts> Function() initialize,
+) async {
+  try {
+    return TaplineApp(accounts: await initialize());
   } on UnsupportedError {
-    // The generated project currently covers Android and iOS.
+    return const TaplineApp();
+  } on PlatformException catch (e) {
+    debugPrint('Firebase native channel unavailable: ${e.code}');
+  } on MissingPluginException {
+    debugPrint('Firebase native plugin missing');
   } on FirebaseException catch (e) {
-    debugPrint('Account initialization failed (${e.code})');
+    debugPrint('Firebase initialization failed: ${e.code}');
+    return const TaplineApp(
+      startupWarning: 'Cloud accounts are unavailable. Using guest mode.',
+    );
   }
-  runApp(TaplineApp(accounts: accounts));
+  return const TaplineApp(
+    startupWarning: 'Guest mode · Firebase could not connect. Fully close and rebuild the app.',
+  );
 }

@@ -11,7 +11,8 @@ import 'package:spongebob/navigation/app_bottom_bar.dart';
 
 /// Tab shell. Capture, result and setup are pushed over the top of it.
 class RootShell extends StatefulWidget {
-  const RootShell({super.key, this.initialIndex = 0});
+  const RootShell({super.key, this.initialIndex = 0, this.startupWarning});
+  final String? startupWarning;
 
   /// Which tab to open on; the household screen is index 4.
   final int initialIndex;
@@ -48,6 +49,24 @@ class _RootShellState extends State<RootShell> {
 
   /// The household screen has no tab of its own; the home avatar opens it.
   static const _householdIndex = 4;
+
+  @override
+  void initState() {
+    super.initState();
+    final warning = widget.startupWarning;
+    if (warning != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(warning),
+            duration: const Duration(seconds: 8),
+            showCloseIcon: true,
+          ),
+        );
+      });
+    }
+  }
 
   int _previousTab = 0;
   void _openProfile() {

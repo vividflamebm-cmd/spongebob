@@ -6,7 +6,8 @@ import 'package:spongebob/navigation/root_shell.dart';
 
 /// TapLine — a pocket water checker that turns tap readings into daily calls.
 class TaplineApp extends StatelessWidget {
-  const TaplineApp({super.key, this.accounts});
+  const TaplineApp({super.key, this.accounts, this.startupWarning});
+  final String? startupWarning;
   final Accounts? accounts;
 
   @override
@@ -20,7 +21,7 @@ class TaplineApp extends StatelessWidget {
         builder: (context, snapshot) => AccountScope(
           accounts: accounts,
           account: snapshot.data,
-          child: const RootShell(),
+          child: RootShell(startupWarning: startupWarning),
         ),
       ),
     );
