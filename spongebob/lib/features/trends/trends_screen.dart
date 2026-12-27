@@ -9,12 +9,12 @@ import 'package:spongebob/shared/widgets/choice_chips_row.dart';
 import 'package:spongebob/shared/widgets/screen_header.dart';
 import 'package:spongebob/shared/widgets/section_header.dart';
 import 'package:spongebob/shared/widgets/stat_tile.dart';
-import 'package:spongebob/shared/widgets/top_bar.dart';
 
 /// Water trends — history across the week, month or year.
 class TrendsScreen extends StatefulWidget {
-  const TrendsScreen({super.key});
+  const TrendsScreen({super.key, this.onOpenProfile});
 
+  final VoidCallback? onOpenProfile;
   @override
   State<TrendsScreen> createState() => _TrendsScreenState();
 }
@@ -38,8 +38,8 @@ class _TrendsScreenState extends State<TrendsScreen> {
       bottom: false,
       child: ListView(
         padding: const EdgeInsets.only(
-          top: AppDimens.sm,
-          bottom: AppDimens.xxl * 2.4,
+          top: AppDimens.lg,
+          bottom: AppDimens.xxl,
         ),
         children: [
           Padding(
@@ -47,10 +47,7 @@ class _TrendsScreenState extends State<TrendsScreen> {
             child: ScreenHeader(
               caption: DemoTrends.rangeLabel,
               title: 'Trends',
-              trailing: CircleIconButton(
-                icon: Icons.calendar_today_rounded,
-                onTap: () => AppRoutes.showSoon(context, 'Date picker'),
-              ),
+              onOpenProfile: widget.onOpenProfile,
             ),
           ),
           const SizedBox(height: AppDimens.md),
@@ -85,7 +82,7 @@ class _TrendsScreenState extends State<TrendsScreen> {
                   sub: '${DemoTrends.readsPerDay} per day',
                 ),
                 StatTile(
-                  label: 'Avg grade',
+                  label: 'Avg score',
                   value: '${DemoTrends.averageGrade}',
                   sub: '+${DemoTrends.averageGradeDelta} vs last',
                 ),

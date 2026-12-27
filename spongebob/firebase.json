@@ -1,0 +1,41 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "spongebob-65402",
+          "appId": "1:945133892882:android:9e0d4043a8b50fea372fcb",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "spongebob-65402",
+          "appId": "1:945133892882:ios:92bf3e37eedb7a6b372fcb",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "spongebob-65402",
+          "configurations": {
+            "android": "1:945133892882:android:9e0d4043a8b50fea372fcb",
+            "ios": "1:945133892882:ios:92bf3e37eedb7a6b372fcb"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "emulators": {
+    "firestore": {
+      "port": 8186
+    },
+    "ui": {
+      "enabled": false
+    }
+  }
+}

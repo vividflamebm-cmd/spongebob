@@ -2,6 +2,7 @@ import 'package:spongebob/models/product.dart';
 
 abstract final class DemoProducts {
   static const topPick = Product(
+    id: 'shampoo',
     name: 'Chelating shampoo',
     brand: 'Ilex Lab',
     size: '250 mL',
@@ -20,6 +21,7 @@ abstract final class DemoProducts {
   static const shelf = [
     topPick,
     Product(
+      id: 'conditioner',
       name: 'Acidic conditioner',
       brand: 'Nue',
       size: '200 mL',
@@ -32,6 +34,7 @@ abstract final class DemoProducts {
       reason: 'Closes cuticle after hard water',
     ),
     Product(
+      id: 'cleanser',
       name: 'Cream cleanser',
       brand: 'Sabo',
       size: '150 mL',
@@ -45,6 +48,7 @@ abstract final class DemoProducts {
       reason: 'No scum with 118 ppm water',
     ),
     Product(
+      id: 'lotion',
       name: 'Barrier lotion',
       brand: 'Sabo',
       size: '300 mL',
@@ -57,6 +61,7 @@ abstract final class DemoProducts {
       reason: 'Holds up to chlorine at 0.42 mg/L',
     ),
     Product(
+      id: 'body-bar',
       name: 'Syndet body bar',
       brand: 'Ilex Lab',
       size: '120 g',
@@ -69,6 +74,7 @@ abstract final class DemoProducts {
       reason: 'Rinses clean in moderate hardness',
     ),
     Product(
+      id: 'shave-gel',
       name: 'Glycerin shave gel',
       brand: 'Nue',
       size: '150 mL',

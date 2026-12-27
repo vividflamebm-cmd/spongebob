@@ -7,53 +7,53 @@ import 'package:flutter/material.dart';
 /// bathroom or kitchen at night.
 abstract final class AppColors {
   // Ink
-  static const ink = Color(0xFF0F1A1F);
-  static const inkSoft = Color(0xFF44585F);
-  static const muted = Color(0xFF8B9BA3);
-  static const faint = Color(0xFFB7C4CA);
+  static const ink = Color(0xFF142441);
+  static const inkSoft = Color(0xFF475374);
+  static const muted = Color(0xFF606887);
+  static const faint = Color(0xFF8784AB);
 
   // Light surfaces
-  static const background = Color(0xFFF2F6F7);
-  static const surface = Color(0xFFFFFFFF);
-  static const surfaceAlt = Color(0xFFEDF3F4);
-  static const hairline = Color(0xFFE4EBEE);
-  static const track = Color(0xFFDDE7EA);
+  static const background = Color(0xFFF2EFFF);
+  static const surface = background;
+  static const surfaceAlt = Color(0xFFE9E5FA);
+  static const hairline = Color(0xFFDAD6EF);
+  static const track = Color(0xFFDBD7F1);
 
   // Brand
-  static const teal = Color(0xFF39A99B);
-  static const tealDeep = Color(0xFF1E8079);
-  static const blue = Color(0xFF2E7FC2);
-  static const blueDeep = Color(0xFF2668A5);
-  static const tealWash = Color(0xFFDCEDEA);
-  static const blueWash = Color(0xFFD9E9F6);
+  static const violet = Color(0xFF7946E8);
+  static const violetDeep = Color(0xFF6437CB);
+  static const blue = Color(0xFF535EF5);
+  static const blueDeep = Color(0xFF354CC8);
+  static const violetWash = Color(0xFFE6DEFF);
+  static const blueWash = Color(0xFFDDE6FF);
 
   // Status
-  static const amber = Color(0xFFD08A2C);
+  static const amber = Color(0xFFAE570C);
   static const amberWash = Color(0xFFF8EAD6);
   static const danger = Color(0xFFD2544C);
   static const dangerWash = Color(0xFFFAE3E1);
-  static const success = Color(0xFF2E9C74);
+  static const success = Color(0xFF087869);
   static const successWash = Color(0xFFDCEFE4);
 
   // Dark (capture)
-  static const darkBackground = Color(0xFF0B1A1E);
-  static const darkSurface = Color(0xFF142930);
-  static const darkSurfaceAlt = Color(0xFF1A343C);
-  static const darkHairline = Color(0xFF22414A);
-  static const darkMuted = Color(0xFF7C979F);
-  static const mint = Color(0xFF6FD9C0);
-  static const sky = Color(0xFF6FB8F2);
+  static const darkBackground = Color(0xFF1C1933);
+  static const darkSurface = Color(0xFF26223F);
+  static const darkSurfaceAlt = Color(0xFF342E51);
+  static const darkHairline = Color(0xFF423B64);
+  static const darkMuted = Color(0xFFC5BFDD);
+  static const mint = Color(0xFFC597FF);
+  static const sky = Color(0xFF83C9FF);
 
   static const brandGradient = LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
-    colors: [teal, blue],
+    colors: [Color(0xFF985FFF), Color(0xFF5830D6)],
   );
 
   static const brandGradientDiagonal = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [teal, blue],
+    colors: [Color(0xFF985FFF), Color(0xFF5830D6)],
   );
 
   static const mintGradient = LinearGradient(
@@ -64,6 +64,7 @@ abstract final class AppColors {
 
   /// Soft drop shadow used by every raised card.
   static const cardShadow = [
-    BoxShadow(color: Color(0x0F1C3B44), blurRadius: 18, offset: Offset(0, 6)),
+    BoxShadow(color: Color(0x66B1A6D8), blurRadius: 15, offset: Offset(6, 8)),
+    BoxShadow(color: Color(0xEBFFFFFF), blurRadius: 13, offset: Offset(-6, -6)),
   ];
 }

@@ -64,7 +64,7 @@ class RangeBar extends StatelessWidget {
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: AppColors.teal.withValues(alpha: 0.32),
+                        color: AppColors.violet.withValues(alpha: 0.32),
                         borderRadius: BorderRadius.circular(6),
                       ),
                     ),

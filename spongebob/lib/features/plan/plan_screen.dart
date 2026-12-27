@@ -4,7 +4,7 @@ import 'package:spongebob/core/theme/app_dimens.dart';
 import 'package:spongebob/data/demo_plan.dart';
 import 'package:spongebob/data/demo_products.dart';
 import 'package:spongebob/data/demo_readings.dart';
-import 'package:spongebob/features/plan/widgets/routine_highlight_card.dart';
+
 import 'package:spongebob/features/plan/widgets/routine_setting_card.dart';
 import 'package:spongebob/features/plan/widgets/shelf_match_summary.dart';
 import 'package:spongebob/models/routine.dart';
@@ -12,14 +12,14 @@ import 'package:spongebob/navigation/app_routes.dart';
 import 'package:spongebob/shared/widgets/choice_chips_row.dart';
 import 'package:spongebob/shared/widgets/screen_header.dart';
 import 'package:spongebob/shared/widgets/section_header.dart';
-import 'package:spongebob/shared/widgets/top_bar.dart';
 
 /// Usage plan — every routine retuned to the latest read.
 class PlanScreen extends StatefulWidget {
-  const PlanScreen({super.key, required this.onOpenShelf});
+  const PlanScreen({super.key, this.onOpenProfile, required this.onOpenShelf});
 
   final VoidCallback onOpenShelf;
 
+  final VoidCallback? onOpenProfile;
   @override
   State<PlanScreen> createState() => _PlanScreenState();
 }
@@ -47,8 +47,8 @@ class _PlanScreenState extends State<PlanScreen> {
       bottom: false,
       child: ListView(
         padding: const EdgeInsets.only(
-          top: AppDimens.sm,
-          bottom: AppDimens.xxl * 2.4,
+          top: AppDimens.lg,
+          bottom: AppDimens.xxl,
         ),
         children: [
           Padding(
@@ -57,10 +57,7 @@ class _PlanScreenState extends State<PlanScreen> {
               caption:
                   'Tuned to ${reading.readLabel.toLowerCase()} · ${reading.takenAtLabel}',
               title: 'Plan',
-              trailing: CircleIconButton(
-                icon: Icons.refresh_rounded,
-                onTap: () => AppRoutes.showSoon(context, 'Re-tuning'),
-              ),
+              onOpenProfile: widget.onOpenProfile,
             ),
           ),
           const SizedBox(height: AppDimens.md),
@@ -70,40 +67,28 @@ class _PlanScreenState extends State<PlanScreen> {
             onSelected: (index) => setState(() => _filter = index),
           ),
           const SizedBox(height: AppDimens.md),
-          Padding(
+          const Padding(
             padding: gutter,
-            child: RoutineHighlightCard(
-              highlight: DemoPlan.highlight,
-              onTap: () => AppRoutes.showSoon(context, 'Routine detail'),
-            ),
+            child: SectionHeader(label: "Today's routines"),
           ),
-          const SizedBox(height: AppDimens.ms),
-          Padding(
-            padding: gutter,
-            child: ShelfMatchSummary(
-              productCount: DemoProducts.shelfSize,
-              swaps: DemoProducts.suggestedSwaps,
-              averageMatch: DemoProducts.averageMatch,
-              topMatch: DemoProducts.topPick.match,
-              onTap: widget.onOpenShelf,
-            ),
-          ),
-          const SizedBox(height: AppDimens.lg),
-          Padding(
-            padding: gutter,
-            child: SectionHeader(
-              label: 'Settings today',
-              actionLabel: 'Edit',
-              onAction: () => AppRoutes.showSoon(context, 'Editing the plan'),
-            ),
-          ),
-          const SizedBox(height: AppDimens.ms),
+          const SizedBox(height: 14),
           for (final setting in _visible)
             Padding(
               padding: gutter.copyWith(bottom: AppDimens.ms),
               child: RoutineSettingCard(
                 setting: setting,
                 onTap: () => AppRoutes.showSoon(context, setting.name),
+              ),
+            ),
+          if (_filter == 0)
+            Padding(
+              padding: gutter,
+              child: ShelfMatchSummary(
+                productCount: DemoProducts.shelfSize,
+                swaps: DemoProducts.suggestedSwaps,
+                averageMatch: DemoProducts.averageMatch,
+                topMatch: DemoProducts.topPick.match,
+                onTap: widget.onOpenShelf,
               ),
             ),
         ],

@@ -12,6 +12,7 @@ extension ProductCategoryLabel on ProductCategory {
 /// A shelf item scored against the current water reading.
 class Product {
   const Product({
+    required this.id,
     required this.name,
     required this.brand,
     required this.size,
@@ -27,6 +28,7 @@ class Product {
     this.reason,
   });
 
+  final String id;
   final String name;
   final String brand;
   final String size;

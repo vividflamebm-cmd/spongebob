@@ -35,13 +35,13 @@ class _TimelineRow extends StatelessWidget {
   final bool isLast;
 
   Color get _markerColor => switch (step.state) {
-    SetupStepState.done => AppColors.tealWash,
+    SetupStepState.done => AppColors.violetWash,
     SetupStepState.active => AppColors.blue,
     SetupStepState.locked => AppColors.surfaceAlt,
   };
 
   Color get _markerForeground => switch (step.state) {
-    SetupStepState.done => AppColors.tealDeep,
+    SetupStepState.done => AppColors.violetDeep,
     SetupStepState.active => Colors.white,
     SetupStepState.locked => AppColors.faint,
   };

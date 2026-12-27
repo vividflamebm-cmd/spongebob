@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:spongebob/core/theme/app_colors.dart';
 import 'package:spongebob/core/theme/app_text.dart';
 
-/// Tracked uppercase caption with an optional trailing action, e.g.
-/// `SHELF MATCH · 6 PRODUCTS      See all ›`.
+/// Section title with an optional action.
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
     super.key,
@@ -21,21 +20,24 @@ class SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(child: Text(label.toUpperCase(), style: AppText.label)),
+        Expanded(child: Text(label, style: AppText.title)),
         if (actionLabel != null)
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onAction,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(actionLabel!, style: AppText.action),
-                const Icon(
-                  Icons.chevron_right_rounded,
-                  size: 16,
-                  color: AppColors.tealDeep,
-                ),
-              ],
+            child: SizedBox(
+              height: 40,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(actionLabel!, style: AppText.action),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    size: 16,
+                    color: AppColors.violetDeep,
+                  ),
+                ],
+              ),
             ),
           ),
       ],

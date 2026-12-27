@@ -45,7 +45,7 @@ class TrendChartPainter extends CustomPainter {
             ..shader = const LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [AppColors.teal, AppColors.blue],
+              colors: [AppColors.violet, AppColors.blue],
             ).createShader(rect),
         );
       } else {

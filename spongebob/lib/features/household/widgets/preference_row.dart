@@ -42,7 +42,7 @@ class PreferenceRow extends StatelessWidget {
           Switch.adaptive(
             value: value,
             onChanged: onChanged,
-            activeTrackColor: AppColors.teal,
+            activeTrackColor: AppColors.violet,
           ),
         ],
       ),

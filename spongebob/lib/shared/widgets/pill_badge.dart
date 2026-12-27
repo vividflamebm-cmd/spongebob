@@ -24,7 +24,7 @@ class PillBadge extends StatelessWidget {
 
   Color get _background => switch (tone) {
     PillTone.neutral => AppColors.surfaceAlt,
-    PillTone.teal => AppColors.tealWash,
+    PillTone.teal => AppColors.violetWash,
     PillTone.amber => AppColors.amberWash,
     PillTone.danger => AppColors.dangerWash,
     PillTone.success => AppColors.successWash,
@@ -34,7 +34,7 @@ class PillBadge extends StatelessWidget {
 
   Color get _foreground => switch (tone) {
     PillTone.neutral => AppColors.inkSoft,
-    PillTone.teal => AppColors.tealDeep,
+    PillTone.teal => AppColors.violetDeep,
     PillTone.amber => AppColors.amber,
     PillTone.danger => AppColors.danger,
     PillTone.success => AppColors.success,
@@ -70,13 +70,15 @@ class PillBadge extends StatelessWidget {
             Icon(icon, size: 13, color: _foreground),
             const SizedBox(width: 5),
           ],
-          Text(
-            uppercase ? label.toUpperCase() : label,
-            style: TextStyle(
-              fontSize: uppercase ? 9.5 : 11.5,
-              fontWeight: FontWeight.w700,
-              letterSpacing: uppercase ? 1.2 : 0,
-              color: _foreground,
+          Flexible(
+            child: Text(
+              uppercase ? label.toUpperCase() : label,
+              style: TextStyle(
+                fontSize: uppercase ? 9.5 : 11.5,
+                fontWeight: FontWeight.w700,
+                letterSpacing: uppercase ? 1.2 : 0,
+                color: _foreground,
+              ),
             ),
           ),
         ],

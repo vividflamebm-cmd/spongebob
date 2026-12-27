@@ -107,7 +107,7 @@ class TopPickCard extends StatelessWidget {
                     style: AppText.sub.copyWith(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.tealDeep,
+                      color: AppColors.violetDeep,
                     ),
                   ),
               ],

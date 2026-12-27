@@ -212,7 +212,18 @@ class _SampleWindow extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.darkSurface,
         borderRadius: BorderRadius.circular(AppDimens.radiusMd),
-        border: Border.all(color: AppColors.darkHairline),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x660D0921),
+            offset: Offset(4, 5),
+            blurRadius: 9,
+          ),
+          BoxShadow(
+            color: Color(0x553F3961),
+            offset: Offset(-4, -4),
+            blurRadius: 8,
+          ),
+        ],
       ),
       child: Column(
         children: [
@@ -263,7 +274,18 @@ class _HoldStillPill extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.darkSurface,
           borderRadius: BorderRadius.circular(AppDimens.radiusPill),
-          border: Border.all(color: AppColors.darkHairline),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x660D0921),
+              offset: Offset(4, 5),
+              blurRadius: 9,
+            ),
+            BoxShadow(
+              color: Color(0x553F3961),
+              offset: Offset(-4, -4),
+              blurRadius: 8,
+            ),
+          ],
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -277,14 +299,14 @@ class _HoldStillPill extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppDimens.sm),
-            Text(
+            Flexible(child:Text(
               'Hold the tip still · $secondsLeft s',
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: Colors.white,
               ),
-            ),
+            )),
           ],
         ),
       ),

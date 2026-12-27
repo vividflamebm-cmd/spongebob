@@ -14,7 +14,7 @@ abstract final class AppText {
   );
 
   static const title = TextStyle(
-    fontSize: 19,
+    fontSize: 21,
     fontWeight: FontWeight.w700,
     letterSpacing: -0.4,
     color: AppColors.ink,
@@ -34,7 +34,7 @@ abstract final class AppText {
   );
 
   static const sub = TextStyle(
-    fontSize: 11.5,
+    fontSize: 12.5,
     fontWeight: FontWeight.w500,
     color: AppColors.muted,
     height: 1.25,
@@ -44,14 +44,14 @@ abstract final class AppText {
   static const label = TextStyle(
     fontSize: 10,
     fontWeight: FontWeight.w700,
-    letterSpacing: 1.5,
+    letterSpacing: 1.1,
     color: AppColors.muted,
   );
 
   static const action = TextStyle(
-    fontSize: 12.5,
+    fontSize: 14,
     fontWeight: FontWeight.w600,
-    color: AppColors.tealDeep,
+    color: AppColors.violetDeep,
   );
 
   static const metric = TextStyle(

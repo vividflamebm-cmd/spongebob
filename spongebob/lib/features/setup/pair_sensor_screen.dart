@@ -97,8 +97,8 @@ class _PairSensorScreenState extends State<PairSensorScreen> {
                       padding: EdgeInsets.zero,
                       child: IconListRow(
                         icon: Icons.place_outlined,
-                        iconBackground: AppColors.tealWash,
-                        iconForeground: AppColors.tealDeep,
+                        iconBackground: AppColors.violetWash,
+                        iconForeground: AppColors.violetDeep,
                         title: DemoSetup.supplyName,
                         subtitle: DemoSetup.supplyDetail,
                         onTap: () =>

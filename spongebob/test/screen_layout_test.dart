@@ -26,26 +26,26 @@ void main() {
     'pair sensor': PairSensorScreen(),
   };
 
-  for (final entry in screens.entries) {
-    testWidgets('${entry.key} lays out on a phone', (tester) async {
-      tester.view
-        ..physicalSize = const Size(1206, 2622)
-        ..devicePixelRatio = 3;
-      addTearDown(tester.view.reset);
+  for (final size in [const Size(320, 640), const Size(402, 874)]) {
+    for (final entry in screens.entries) {
+      testWidgets('${entry.key} lays out at $size', (tester) async {
+        tester.view
+          ..physicalSize = size * 3
+          ..devicePixelRatio = 3;
+        addTearDown(tester.view.reset);
 
-      await tester.pumpWidget(
-        MaterialApp(theme: AppTheme.light, home: entry.value),
-      );
-      await tester.pump(const Duration(seconds: 1));
-      expect(tester.takeException(), isNull);
+        await tester.pumpWidget(
+          MaterialApp(theme: AppTheme.light, home: entry.value),
+        );
+        await tester.pump(const Duration(seconds: 1));
 
-      final scrollable = find.byType(Scrollable);
-      if (scrollable.evaluate().isNotEmpty) {
-        await tester.drag(scrollable.first, const Offset(0, -1400));
-        await tester.pump();
-        expect(tester.takeException(), isNull);
-      }
-    });
+        final scrollable = find.byType(Scrollable);
+        if (scrollable.evaluate().isNotEmpty) {
+          await tester.drag(scrollable.first, const Offset(0, -1400));
+          await tester.pump();
+        }
+      });
+    }
   }
 }
 

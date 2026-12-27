@@ -12,11 +12,11 @@ abstract final class AppDimens {
   static const double gutter = 20;
 
   static const double radiusSm = 10;
-  static const double radiusMd = 16;
-  static const double radiusLg = 22;
+  static const double radiusMd = 19;
+  static const double radiusLg = 24;
   static const double radiusXl = 26;
   static const double radiusPill = 999;
 
-  static const double chipHeight = 38;
+  static const double chipHeight = 44;
   static const double iconTile = 40;
 }

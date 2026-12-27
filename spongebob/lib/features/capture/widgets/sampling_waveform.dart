@@ -51,7 +51,7 @@ class _SamplingWaveformState extends State<SamplingWaveform>
               gradient: const LinearGradient(
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
-                colors: [AppColors.mint, Color(0xFF52B7B0)],
+                colors: [AppColors.mint, AppColors.sky],
               ),
             ),
           );

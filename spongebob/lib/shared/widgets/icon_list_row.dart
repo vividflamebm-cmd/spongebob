@@ -25,10 +25,21 @@ class IconTile extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: background,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color.lerp(background, foreground, 0.52)!, foreground],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: foreground.withValues(alpha: .22),
+            offset: const Offset(0, 4),
+            blurRadius: 7,
+          ),
+        ],
         borderRadius: BorderRadius.circular(AppDimens.radiusSm + 2),
       ),
-      child: Icon(icon, size: size * 0.45, color: foreground),
+      child: Icon(icon, size: size * 0.55, color: Colors.white),
     );
   }
 }
@@ -89,14 +100,14 @@ class IconListRow extends StatelessWidget {
                   Text(
                     title,
                     style: AppText.cardTitle,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
                     style: AppText.sub,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],

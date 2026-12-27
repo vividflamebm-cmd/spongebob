@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:spongebob/core/theme/app_colors.dart';
 import 'package:spongebob/core/theme/app_dimens.dart';
 
-/// The white, softly shadowed container every list and panel sits in.
+/// The softly shadowed container every list and panel sits in.
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,

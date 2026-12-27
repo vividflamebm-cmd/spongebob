@@ -27,7 +27,18 @@ class CaptureStatTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.darkSurface,
         borderRadius: BorderRadius.circular(AppDimens.radiusMd),
-        border: Border.all(color: AppColors.darkHairline),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x660D0921),
+            offset: Offset(4, 5),
+            blurRadius: 9,
+          ),
+          BoxShadow(
+            color: Color(0x553F3961),
+            offset: Offset(-4, -4),
+            blurRadius: 8,
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

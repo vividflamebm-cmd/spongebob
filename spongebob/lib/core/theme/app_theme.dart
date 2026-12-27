@@ -9,13 +9,13 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       colorScheme: const ColorScheme.light(
-        primary: AppColors.teal,
+        primary: AppColors.violet,
         secondary: AppColors.blue,
         surface: AppColors.surface,
         onSurface: AppColors.ink,
       ),
       scaffoldBackgroundColor: AppColors.background,
-      splashColor: AppColors.tealWash.withValues(alpha: 0.45),
+      splashColor: AppColors.violetWash.withValues(alpha: 0.45),
       highlightColor: Colors.transparent,
       dividerTheme: const DividerThemeData(
         color: AppColors.hairline,

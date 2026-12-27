@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "945133892882",
+    "project_id": "spongebob-65402",
+    "storage_bucket": "spongebob-65402.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:945133892882:android:9e0d4043a8b50fea372fcb",
+        "android_client_info": {
+          "package_name": "com.example.spongebob"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCF5vxP8uczoUkmzdZ8gXxzeRY1jYQvj00"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

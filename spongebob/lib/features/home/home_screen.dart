@@ -1,101 +1,139 @@
 import 'package:flutter/material.dart';
-
-import 'package:spongebob/core/theme/app_dimens.dart';
-import 'package:spongebob/data/demo_household.dart';
-import 'package:spongebob/data/demo_plan.dart';
-import 'package:spongebob/data/demo_products.dart';
+import 'package:spongebob/core/theme/app_text.dart';
 import 'package:spongebob/data/demo_readings.dart';
-import 'package:spongebob/features/home/widgets/best_window_card.dart';
-import 'package:spongebob/features/home/widgets/device_status_card.dart';
-import 'package:spongebob/features/home/widgets/grade_card.dart';
+import 'package:spongebob/models/water_reading.dart';
 import 'package:spongebob/navigation/app_routes.dart';
-import 'package:spongebob/shared/widgets/initials_avatar.dart';
-import 'package:spongebob/shared/widgets/product_row.dart';
+import 'package:spongebob/shared/widgets/app_card.dart';
+import 'package:spongebob/shared/widgets/gradient_button.dart';
+import 'package:spongebob/shared/widgets/icon_list_row.dart';
 import 'package:spongebob/shared/widgets/screen_header.dart';
 import 'package:spongebob/shared/widgets/section_header.dart';
+import 'package:spongebob/shared/widgets/water_dial.dart';
 
-/// Today's water — the landing tab.
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({
-    super.key,
-    required this.onOpenPlan,
-    required this.onOpenShelf,
-    required this.onOpenProfile,
-  });
-
-  final VoidCallback onOpenPlan;
-  final VoidCallback onOpenShelf;
+  const HomeScreen({super.key, required this.onOpenProfile});
   final VoidCallback onOpenProfile;
 
   @override
   Widget build(BuildContext context) {
     const reading = DemoReadings.latest;
-    final shelfPreview = DemoProducts.shelf.take(2).toList();
-
+    void results() => AppRoutes.openResult(context, reading: reading);
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          AppDimens.gutter,
-          AppDimens.sm,
-          AppDimens.gutter,
-          AppDimens.xxl * 2.4,
-        ),
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 26),
         children: [
           ScreenHeader(
-            caption: 'Tue 20 Aug · Kitchen line',
-            title: "Today's water",
-            trailing: Row(
-              children: [
-                NotificationButton(
-                  count: 2,
-                  onTap: () => AppRoutes.showSoon(context, 'Alerts'),
-                ),
-                const SizedBox(width: AppDimens.sm),
-                InitialsAvatar(
-                  DemoHousehold.profile.initials,
-                  onTap: onOpenProfile,
-                ),
-              ],
-            ),
+            caption: 'Wednesday, August 20',
+            title: 'My water',
+            onOpenProfile: onOpenProfile,
           ),
-          const SizedBox(height: AppDimens.md),
-          GradeCard(
-            reading: reading,
-            onTap: () => AppRoutes.openResult(context),
+          const SizedBox(height: 32),
+          WaterDial(score: reading.grade, onTap: results),
+          const SizedBox(height: 24),
+          Text(
+            '${reading.band.label} water',
+            textAlign: TextAlign.center,
+            style: AppText.cardTitle,
           ),
-          const SizedBox(height: AppDimens.ms),
-          DeviceStatusCard(
-            name: '${DemoHousehold.device.name} checker',
-            detail: 'Paired · ${reading.number} reads this week',
-            batteryPercent: DemoHousehold.device.batteryPercent,
-            onTap: () => AppRoutes.openPairSensor(context),
+          const SizedBox(height: 4),
+          Text(
+            '${reading.tap} · ${reading.minutesAgo} min ago',
+            textAlign: TextAlign.center,
+            style: AppText.body,
           ),
-          const SizedBox(height: AppDimens.lg),
+          const SizedBox(height: 22),
+          GradientButton(
+            label: 'New reading',
+            icon: Icons.document_scanner_outlined,
+            onPressed: () => AppRoutes.openLiveRead(context),
+          ),
+          const SizedBox(height: 18),
           SectionHeader(
-            label: "Today's calls · ${DemoPlan.callsToday}",
+            label: 'Latest results',
             actionLabel: 'See all',
-            onAction: onOpenPlan,
+            onAction: results,
           ),
-          const SizedBox(height: AppDimens.ms),
-          BestWindowCard(
-            title: DemoPlan.bestWindowTitle,
-            stats: DemoPlan.bestWindowStats,
-            onTap: onOpenPlan,
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: ReadingMetric(
+                  icon: Icons.diamond_outlined,
+                  color: const Color(0xFFFF772A),
+                  highlight: const Color(0xFFFFDD73),
+                  label: 'Hardness',
+                  value: '${reading.hardnessPpm}',
+                  unit: 'ppm',
+                  onTap: results,
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: ReadingMetric(
+                  icon: Icons.science_outlined,
+                  color: const Color(0xFF009794),
+                  highlight: const Color(0xFF65FDC3),
+                  label: 'Chlorine',
+                  value: '${reading.chlorineMgL}',
+                  unit: 'mg/L',
+                  onTap: results,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: AppDimens.lg),
-          SectionHeader(
-            label: 'Shelf match · ${DemoProducts.shelfSize} products',
-            actionLabel: 'See all',
-            onAction: onOpenShelf,
-          ),
-          const SizedBox(height: AppDimens.ms),
-          for (final product in shelfPreview) ...[
-            ProductRow(product: product, onTap: onOpenShelf),
-            const SizedBox(height: AppDimens.ms),
-          ],
         ],
       ),
     );
   }
+}
+
+class ReadingMetric extends StatelessWidget {
+  const ReadingMetric({
+    super.key,
+    required this.icon,
+    required this.color,
+    required this.highlight,
+    required this.label,
+    required this.value,
+    required this.unit,
+    required this.onTap,
+  });
+  final IconData icon;
+  final Color color, highlight;
+  final String label, value, unit;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => AppCard(
+    onTap: onTap,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        IconTile(
+          icon: icon,
+          foreground: color,
+          background: highlight,
+          size: 36,
+        ),
+        const SizedBox(height: 10),
+        Text(label, style: AppText.cardTitle.copyWith(fontSize: 14)),
+        const SizedBox(height: 5),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text.rich(
+            TextSpan(
+              text: value,
+              style: AppText.metric.copyWith(fontSize: 23),
+              children: [
+                TextSpan(
+                  text: ' $unit',
+                  style: AppText.body.copyWith(letterSpacing: 0),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }

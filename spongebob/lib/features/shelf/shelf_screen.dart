@@ -1,22 +1,23 @@
+import 'package:spongebob/shared/widgets/screen_header.dart';
 import 'package:flutter/material.dart';
 
 import 'package:spongebob/core/theme/app_dimens.dart';
-import 'package:spongebob/core/theme/app_text.dart';
+
 import 'package:spongebob/data/demo_products.dart';
 import 'package:spongebob/data/demo_readings.dart';
-import 'package:spongebob/features/shelf/widgets/shelf_hero.dart';
+
 import 'package:spongebob/features/shelf/widgets/top_pick_card.dart';
 import 'package:spongebob/models/product.dart';
 import 'package:spongebob/navigation/app_routes.dart';
 import 'package:spongebob/shared/widgets/choice_chips_row.dart';
 import 'package:spongebob/shared/widgets/product_row.dart';
 import 'package:spongebob/shared/widgets/section_header.dart';
-import 'package:spongebob/shared/widgets/top_bar.dart';
 
 /// Shelf match — every product scored against the current water.
 class ShelfScreen extends StatefulWidget {
-  const ShelfScreen({super.key});
+  const ShelfScreen({super.key, this.onOpenProfile});
 
+  final VoidCallback? onOpenProfile;
   @override
   State<ShelfScreen> createState() => _ShelfScreenState();
 }
@@ -49,60 +50,42 @@ class _ShelfScreenState extends State<ShelfScreen> {
       bottom: false,
       child: ListView(
         padding: const EdgeInsets.only(
-          top: AppDimens.sm,
-          bottom: AppDimens.xxl * 2.4,
+          top: AppDimens.lg,
+          bottom: AppDimens.xxl,
         ),
         children: [
           Padding(
             padding: gutter,
-            child: TopBar(
+            child: ScreenHeader(
+              title: "Shelf",
               caption: 'Matched to ${reading.hardnessPpm} ppm',
-              trailing: CircleIconButton(
-                icon: Icons.grid_view_rounded,
-                onTap: () => AppRoutes.showSoon(context, 'Grid view'),
-              ),
+              onOpenProfile: widget.onOpenProfile,
             ),
           ),
-          const Padding(
-            padding: gutter,
-            child: Text('Shelf', style: AppText.display),
-          ),
-          const SizedBox(height: AppDimens.md),
-          Padding(
-            padding: gutter,
-            child: ShelfHero(
-              waterLabel: 'Hard water · pH ${reading.ph.toStringAsFixed(1)}',
-              productCount: DemoProducts.shelfSize,
-              swaps: DemoProducts.suggestedSwaps,
-              samples: DemoProducts.samples,
-              averageMatch: DemoProducts.averageMatch,
-            ),
-          ),
-          const SizedBox(height: AppDimens.lg),
-          Padding(
-            padding: gutter,
-            child: SectionHeader(
-              label: 'Top pick · ${DemoProducts.topPick.category.label}',
-              actionLabel: 'Why',
-              onAction: () => AppRoutes.showSoon(context, 'Match reasoning'),
-            ),
-          ),
-          const SizedBox(height: AppDimens.ms),
-          Padding(
-            padding: gutter,
-            child: TopPickCard(
-              product: DemoProducts.topPick,
-              onTap: () =>
-                  AppRoutes.showSoon(context, DemoProducts.topPick.name),
-            ),
-          ),
-          const SizedBox(height: AppDimens.lg),
+          const SizedBox(height: 16),
           ChoiceChipsRow(
             labels: _labels,
             selectedIndex: _filter,
             onSelected: (index) => setState(() => _filter = index),
           ),
           const SizedBox(height: AppDimens.md),
+          if (_filter == 0 ||
+              _categories[_filter - 1] == DemoProducts.topPick.category) ...[
+            Padding(
+              padding: gutter,
+              child: const SectionHeader(label: 'Top pick'),
+            ),
+            const SizedBox(height: AppDimens.ms),
+            Padding(
+              padding: gutter,
+              child: TopPickCard(
+                product: DemoProducts.topPick,
+                onTap: () =>
+                    AppRoutes.showSoon(context, DemoProducts.topPick.name),
+              ),
+            ),
+            const SizedBox(height: AppDimens.lg),
+          ],
           for (final product in _visible)
             Padding(
               padding: gutter.copyWith(bottom: AppDimens.ms),

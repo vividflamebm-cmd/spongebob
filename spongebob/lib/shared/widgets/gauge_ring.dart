@@ -12,8 +12,9 @@ class GaugeRing extends StatelessWidget {
     required this.progress,
     this.size = 96,
     this.stroke = 9,
-    this.colors = const [AppColors.blue, AppColors.teal],
+    this.colors = const [AppColors.blue, AppColors.violet],
     this.trackColor = AppColors.track,
+    this.startAngle = -math.pi / 2,
     this.child,
   });
 
@@ -23,6 +24,7 @@ class GaugeRing extends StatelessWidget {
   final double stroke;
   final List<Color> colors;
   final Color trackColor;
+  final double startAngle;
   final Widget? child;
 
   @override
@@ -41,6 +43,7 @@ class GaugeRing extends StatelessWidget {
               stroke: stroke,
               colors: colors,
               trackColor: trackColor,
+              startAngle: startAngle,
             ),
             child: Center(child: child),
           );
@@ -56,12 +59,14 @@ class _GaugePainter extends CustomPainter {
     required this.stroke,
     required this.colors,
     required this.trackColor,
+    required this.startAngle,
   });
 
   final double progress;
   final double stroke;
   final List<Color> colors;
   final Color trackColor;
+  final double startAngle;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -89,7 +94,7 @@ class _GaugePainter extends CustomPainter {
 
     canvas.drawArc(
       arcRect,
-      -math.pi / 2,
+      startAngle,
       math.pi * 2 * progress,
       false,
       Paint()
@@ -97,7 +102,7 @@ class _GaugePainter extends CustomPainter {
           startAngle: 0,
           endAngle: math.pi * 2,
           colors: colors.length == 1 ? [colors.first, colors.first] : colors,
-          transform: const GradientRotation(-math.pi / 2),
+          transform: GradientRotation(startAngle),
         ).createShader(rect)
         ..style = PaintingStyle.stroke
         ..strokeWidth = stroke
@@ -109,5 +114,7 @@ class _GaugePainter extends CustomPainter {
   bool shouldRepaint(covariant _GaugePainter oldDelegate) =>
       oldDelegate.progress != progress ||
       oldDelegate.stroke != stroke ||
-      oldDelegate.colors != colors;
+      oldDelegate.colors != colors ||
+      oldDelegate.startAngle != startAngle ||
+      oldDelegate.trackColor != trackColor;
 }

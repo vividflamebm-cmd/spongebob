@@ -32,8 +32,10 @@ class RoutineSettingCard extends StatelessWidget {
                 icon: setting.icon,
                 background: _needsAction
                     ? AppColors.amberWash
-                    : AppColors.tealWash,
-                foreground: _needsAction ? AppColors.amber : AppColors.tealDeep,
+                    : AppColors.violetWash,
+                foreground: _needsAction
+                    ? AppColors.amber
+                    : AppColors.violetDeep,
               ),
               const SizedBox(width: AppDimens.ms),
               Expanded(
@@ -46,7 +48,7 @@ class RoutineSettingCard extends StatelessWidget {
                     Text(
                       setting.detail,
                       style: AppText.sub,
-                      maxLines: 1,
+                      maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],

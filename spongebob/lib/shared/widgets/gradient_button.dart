@@ -24,11 +24,11 @@ class GradientButton extends StatelessWidget {
       height: height,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          gradient: AppColors.brandGradient,
+          gradient: AppColors.brandGradientDiagonal,
           borderRadius: BorderRadius.circular(AppDimens.radiusMd),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x332E7FC2),
+              color: Color(0x40552DC6),
               blurRadius: 16,
               offset: Offset(0, 8),
             ),

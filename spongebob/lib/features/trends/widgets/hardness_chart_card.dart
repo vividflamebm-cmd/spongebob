@@ -85,7 +85,7 @@ class HardnessChartCard extends StatelessWidget {
           const SizedBox(height: AppDimens.md),
           const Row(
             children: [
-              _Legend(color: AppColors.teal, label: 'Reads'),
+              _Legend(color: AppColors.violet, label: 'Reads'),
               SizedBox(width: AppDimens.md),
               _Legend(color: AppColors.amber, label: 'Hardness ppm'),
             ],

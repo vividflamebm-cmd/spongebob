@@ -1,4 +1,7 @@
+import 'package:spongebob/features/account/account.dart';
 import 'package:flutter/material.dart';
+
+import 'package:spongebob/shared/widgets/initials_avatar.dart';
 
 import 'package:spongebob/core/theme/app_text.dart';
 
@@ -9,17 +12,17 @@ class ScreenHeader extends StatelessWidget {
     super.key,
     required this.caption,
     required this.title,
-    this.trailing,
+    this.onOpenProfile,
   });
 
   final String caption;
   final String title;
-  final Widget? trailing;
+  final VoidCallback? onOpenProfile;
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Expanded(
           child: Column(
@@ -31,8 +34,16 @@ class ScreenHeader extends StatelessWidget {
             ],
           ),
         ),
-        if (trailing != null)
-          Padding(padding: const EdgeInsets.only(top: 6), child: trailing),
+        if (onOpenProfile != null)
+          Semantics(
+            button: true,
+            label: 'Open profile',
+            child: InitialsAvatar(
+              AccountScope.of(context)?.account?.initials ?? 'G',
+              size: 46,
+              onTap: onOpenProfile,
+            ),
+          ),
       ],
     );
   }

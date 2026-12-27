@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:spongebob/core/theme/app_colors.dart';
 import 'package:spongebob/core/theme/app_dimens.dart';
 
-/// Horizontally scrolling filter pills. The selected pill is solid ink, the
-/// rest are outlined white.
+/// Horizontally scrolling filter pills. The selected pill is violet, the
+/// rest are tinted.
 class ChoiceChipsRow extends StatelessWidget {
   const ChoiceChipsRow({
     super.key,
@@ -70,10 +70,10 @@ class _Chip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: selected ? AppColors.ink : AppColors.surface,
+          color: selected ? AppColors.violetDeep : AppColors.surfaceAlt,
           borderRadius: BorderRadius.circular(AppDimens.radiusPill),
           border: Border.all(
-            color: selected ? AppColors.ink : AppColors.hairline,
+            color: selected ? AppColors.violetDeep : AppColors.hairline,
           ),
         ),
         child: Row(

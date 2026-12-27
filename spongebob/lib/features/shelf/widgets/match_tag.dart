@@ -20,7 +20,11 @@ class MatchTag extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.check_rounded, size: 12, color: AppColors.tealDeep),
+          const Icon(
+            Icons.check_rounded,
+            size: 12,
+            color: AppColors.violetDeep,
+          ),
           const SizedBox(width: 5),
           Text(
             label,

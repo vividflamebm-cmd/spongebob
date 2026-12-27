@@ -1,3 +1,4 @@
+import 'package:spongebob/features/account/account.dart';
 import 'package:flutter/material.dart';
 
 import 'package:spongebob/core/theme/app_theme.dart';
@@ -5,7 +6,8 @@ import 'package:spongebob/navigation/root_shell.dart';
 
 /// TapLine — a pocket water checker that turns tap readings into daily calls.
 class TaplineApp extends StatelessWidget {
-  const TaplineApp({super.key});
+  const TaplineApp({super.key, this.accounts});
+  final Accounts? accounts;
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +15,14 @@ class TaplineApp extends StatelessWidget {
       title: 'TapLine',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const RootShell(),
+      home: StreamBuilder<Account?>(
+        stream: accounts?.changes,
+        builder: (context, snapshot) => AccountScope(
+          accounts: accounts,
+          account: snapshot.data,
+          child: const RootShell(),
+        ),
+      ),
     );
   }
 }
